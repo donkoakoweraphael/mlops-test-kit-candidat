@@ -1,0 +1,5 @@
+outs:
+- md5: 532678607eafdcc91de4fd9cff026c5e
+  size: 674143
+  hash: md5
+  path: avis_citoyens.csv

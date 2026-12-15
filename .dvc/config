@@ -1,0 +1,5 @@
+[core]
+    remote = minio_s3
+['remote "minio_s3"']
+    url = s3://data-storage
+    endpointurl = http://127.0.0.1:9000
