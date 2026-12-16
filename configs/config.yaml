@@ -16,5 +16,12 @@ split:
 model:
   ngram_range: [1, 2]
   min_df: 2
-  max_iter: 1000
-  C: 10.0
+  max_iter: 500
+  C: 0.1
+
+mlflow:
+  tracking_uri: "sqlite:///mlflow.db"
+  registered_model_name: "sentiment-classifier"
+  experiment_name: "sentiment-avis-citoyens-s3"
+  artifact_location: "s3://mlflow-artifacts"
+  model_uri: "models:/sentiment-classifier/latest"

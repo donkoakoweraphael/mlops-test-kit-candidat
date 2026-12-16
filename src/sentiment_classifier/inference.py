@@ -4,10 +4,10 @@ Usage :
     from inference import predire
     predire(["Le site plante au moment du paiement"])
 """
-import joblib
+import mlflow
 import pandas as pd
 
-from sentiment_classifier.config import PROJECT_ROOT, load_config
+from sentiment_classifier.config import load_config
 
 
 pipeline = None
@@ -17,8 +17,8 @@ def get_pipeline():
     global pipeline
     if pipeline is None:
         cfg = load_config()
-        model_path = PROJECT_ROOT / cfg["paths"]["model_path"]
-        pipeline = joblib.load(model_path)
+        mlflow.set_tracking_uri(cfg["mlflow"]["tracking_uri"])
+        pipeline = mlflow.sklearn.load_model(cfg["mlflow"]["model_uri"])
     return pipeline
 
 
