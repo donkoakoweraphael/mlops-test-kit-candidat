@@ -5,24 +5,17 @@ Usage :
     predire(["Le site plante au moment du paiement"])
 """
 import joblib
-import numpy as np
-from scipy.sparse import hstack, csr_matrix
+import pandas as pd
 
 MODEL_PATH = "../model.joblib"
 
-_artefacts = joblib.load(MODEL_PATH)
-_vectorizer = _artefacts["vectorizer"]
-_model = _artefacts["model"]
-
-
-def pretraiter(texte):
-    return texte.lower().strip()
-
+pipeline = joblib.load(MODEL_PATH)
 
 def predire(textes, scores_csat=None):
     if scores_csat is None:
         scores_csat = [3] * len(textes)  # valeur par défaut
-    X_texte = _vectorizer.transform([pretraiter(t) for t in textes])
-    X_csat = csr_matrix(np.array(scores_csat).reshape(-1, 1) / 5.0)
-    X = hstack([X_texte, X_csat])
-    return list(_model.predict(X))
+    X = pd.DataFrame({
+        "texte": textes,
+        "score_csat": scores_csat
+    })
+    return list(pipeline.predict(X))
