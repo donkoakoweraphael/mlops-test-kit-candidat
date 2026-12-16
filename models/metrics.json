@@ -1,0 +1,33 @@
+{
+  "accuracy": 0.9447,
+  "macro_avg": {
+    "precision": 0.9419,
+    "recall": 0.9438,
+    "f1_score": 0.9428
+  },
+  "weighted_avg": {
+    "precision": 0.945,
+    "recall": 0.9447,
+    "f1_score": 0.9448
+  },
+  "par_classe": {
+    "negatif": {
+      "precision": 0.9585,
+      "recall": 0.9585,
+      "f1_score": 0.9585,
+      "support": 313
+    },
+    "neutre": {
+      "precision": 0.9084,
+      "recall": 0.9306,
+      "f1_score": 0.9194,
+      "support": 245
+    },
+    "positif": {
+      "precision": 0.9588,
+      "recall": 0.9422,
+      "f1_score": 0.9504,
+      "support": 346
+    }
+  }
+}
