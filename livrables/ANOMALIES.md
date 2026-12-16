@@ -1,0 +1,3 @@
+En explorant puis en executant le code pour la première fois, certains problèmes sont survenus :
+- La version numpy du requirements.txt était incompatible avec la version de pandas. Nous avons donc retirer la version fixe de numpy précisé pour qu'il se resolve et s'installe automatiquement.
+- Le chemin vers le model a du etre modifié pour pointer vers l'emplacement réel du fichier model.joblib

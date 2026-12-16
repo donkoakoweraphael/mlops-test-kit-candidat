@@ -8,7 +8,7 @@ import joblib
 import numpy as np
 from scipy.sparse import hstack, csr_matrix
 
-MODEL_PATH = "/home/datascience/projets/sentiment/model.joblib"
+MODEL_PATH = "../model.joblib"
 
 _artefacts = joblib.load(MODEL_PATH)
 _vectorizer = _artefacts["vectorizer"]
