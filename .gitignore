@@ -1,1 +1,10 @@
-data
+.venv/
+venv/
+.env/
+env/
+.env
+/model.joblib
+__pycache__/
+*.egg-info/
+mlflow.db
+mlruns/

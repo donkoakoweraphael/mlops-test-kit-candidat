@@ -1,0 +1,15 @@
+| Les choix que nous avons effectué lors du developpement sont les suivant :
+
+# Partie 1 : mise en production et monitoring
+## 1.1 Industrialisation
+### 1.1.1 Code
+- Nous avons initialié le dépot github ainsi que dvc pour suivre à la fois l'evolution du code et des fichiers non comités sur git (données et modèles)
+- Nous avons modifié le notebook pour produire un pipeline reproductible pour l'entrainement et l'utilisation du modele. Elle a été configuré de manière à prendre en entrée les données brutes et produire directement la prédiction. Tous les traiments intermediaires sont encapsulé dans l'objet Pipeline que nous enrégistrons dans le finckier model.joblib
+- Nous avons centralisé les configurations utilisés dans le code dans le fichier config.yaml que nous suivons avec git. Les résultats de l'entrainement du model sont stockées dans metrics.json, suivi de même par git. Nous pouvons ainsi savoir à tout moment,  quel configuration du model a donné un resulat.
+- Nous avons créé le package sentiment_classifier en le configurant avec pyproject.toml. il contient les fichiers d'entrainement et d'inférence du modèle
+- Des test (pytest) ont étté écrit pour tester les fonctions de nétoyage et d'entrainement
+
+### 1.1.2 Suivi des expériences
+- Nous avons configurer mlflow pour le suivi des entrainemments du model. Il enregistre à chaque fois les hyperparametres de l'entrainnement et les metriques resultantes.
+- mlflow a été réglé pour stocker les modeles et les donnés de chaque execution dans un stockage s3 (minio en local dans notre cas) dans le but de simuler un environnement proche de la production
+- le fichier d'inférence du modele a été modifié pour cette fois charger le modele avec mlflow plutot que joblib que nous utilisions au depart. De cette manière, pour charger le modele, notre code interroge directement le stockage s3.

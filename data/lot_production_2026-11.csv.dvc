@@ -1,0 +1,5 @@
+outs:
+- md5: 590eab98433ee3e3f91c8564ee9eeb2b
+  size: 228030
+  hash: md5
+  path: lot_production_2026-11.csv
