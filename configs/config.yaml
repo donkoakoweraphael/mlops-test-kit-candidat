@@ -16,7 +16,7 @@ split:
 model:
   ngram_range: [1, 2]
   min_df: 2
-  max_iter: 500
+  max_iter: 1500
   C: 0.1
 
 mlflow:

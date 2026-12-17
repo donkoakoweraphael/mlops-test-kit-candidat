@@ -1,0 +1,14 @@
+.venv/
+venv/
+.env/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.git/
+.dvc/
+.env
+data/
+mlruns/
+/model.joblib
+mlflow.db
