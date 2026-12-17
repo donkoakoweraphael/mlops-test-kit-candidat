@@ -62,7 +62,8 @@ def model_info():
 
     latest_version = max(versions, key=lambda v: int(v.version))
 
-    run = client.get_run(latest_version.run_id)
+    if latest_version.run_id:
+        run = client.get_run(latest_version.run_id)
 
     return {
         "model_name": model_name,

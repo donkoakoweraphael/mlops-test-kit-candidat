@@ -55,11 +55,12 @@ jobs:
           mlflow.set_tracking_uri(cfg['mlflow']['tracking_uri'])
           mlflow.create_experiment(cfg['mlflow']['experiment_name'], artifact_location=cfg["mlflow"]["artifact_location"])
           mlflow.set_experiment(cfg['mlflow']['experiment_name'])
-          mlflow.sklearn.log_model(
-              pipe, name='model',
-              registered_model_name=cfg['mlflow']['registered_model_name'],
-              skops_trusted_types=['scipy.sparse._csr.csr_matrix', 'sentiment_classifier.utils.nettoyer', 'sentiment_classifier.utils.normaliser_score']
-          )
+          with mlflow.start_run():
+            mlflow.sklearn.log_model(
+                pipe, name='model',
+                registered_model_name=cfg['mlflow']['registered_model_name'],
+                skops_trusted_types=['scipy.sparse._csr.csr_matrix', 'sentiment_classifier.utils.nettoyer', 'sentiment_classifier.utils.normaliser_score']
+            )
           EOF
           
       - name: Lancer l'API
