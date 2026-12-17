@@ -1,4 +1,4 @@
-name: CI - Lint, Tests & Docker API
+name: Test d'intégration continue
 
 on:
   push:

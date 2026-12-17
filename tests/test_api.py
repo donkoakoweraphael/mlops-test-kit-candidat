@@ -1,4 +1,5 @@
-from unittest.mock import patch
+from types import SimpleNamespace
+from unittest.mock import MagicMock, patch
 
 import pandas as pd
 import pytest
@@ -30,7 +31,15 @@ def mini_pipeline():
     pipeline = construire_pipeline(cfg)
     pipeline.fit(df_mini, y_mini)
 
-    with (patch("sentiment_classifier.inference.get_pipeline", return_value=pipeline)):
+    mock_client = MagicMock()
+    mock_client.search_model_versions.return_value = [SimpleNamespace(version="1", run_id="fake_run_123")]
+    mock_client.get_run.return_value = SimpleNamespace(data=SimpleNamespace(params={"C": "10.0"}, metrics={"accuracy": 0.95}))
+
+    with (
+        patch("sentiment_classifier.inference.get_pipeline", return_value=pipeline),
+        patch("sentiment_classifier.api.get_pipeline", return_value=pipeline),
+        patch("sentiment_classifier.api.MlflowClient", return_value=mock_client),
+    ):
         yield pipeline
 
 
