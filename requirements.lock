@@ -889,9 +889,9 @@ google-auth==2.63.7 \
     --hash=sha256:98b2b03bdd951e643512e34d3da528c1a7af85d4d2fead61512c3f5a89a3b944 \
     --hash=sha256:f16b9bebc3ce358cbc1196d2ce052c8aad0742a0ab869ec07f85de586abb6058
     # via databricks-sdk
-graphene==3.4 \
-    --hash=sha256:28bf359b802cdb808130a5521135d4c88a262564598cfdc91628d2c172b99dce \
-    --hash=sha256:65e5ec84c5b7fb4fc41518acfbafb62ebb393d3982fbba00cd5393e431a80b97
+graphene==3.4.3 \
+    --hash=sha256:2a3786948ce75fe7e078443d37f609cbe5bb36ad8d6b828740ad3b95ed1a0aaa \
+    --hash=sha256:820db6289754c181007a150db1f7fff544b94142b556d12e3ebc777a7bf36c71
     # via mlflow
 graphql-core==3.2.14 \
     --hash=sha256:efec124d951f2997e8f28bb9f056d0a3b4b11dce720e2225723ec20fac570af5 \
@@ -1309,17 +1309,17 @@ matplotlib==3.11.2 \
     --hash=sha256:f2ac30cf5eb5dff1b584627ae0b0e1186551a4f69ae3c75073911da497a29170 \
     --hash=sha256:fea03cf56568cc1cba08b470be6a0559e71c3a5b688d54b7179bb35ba23d0821
     # via mlflow
-mlflow==3.18.1 \
-    --hash=sha256:09b6c15f4f0eee4e293d42bfe4a3cfe7e6aa3ea32ee474b625a5d7653fe50edb \
-    --hash=sha256:3bbd0d2b63cbbc53bd629c5983235814c0507e7108dc71808bccc340505753d5
+mlflow==3.18.2 \
+    --hash=sha256:4629b3369cf9dd41844b2782df206d6ee17f64d4eae93ad729dea39198cc1113 \
+    --hash=sha256:e4f81bcc94fa1342529cf9778a2c6f42768f684b20f7123f199683ff04ea1335
     # via sentiment-classifier (pyproject.toml)
-mlflow-skinny==3.18.1 \
-    --hash=sha256:41165c6d2c631931928f36b696a9ce784de499c17c381b0ee1fde9db7fec957a \
-    --hash=sha256:a1ee1382a4e49b032f3df6dda4ac7f858482df7eab845b081bcdb371d50c61bd
+mlflow-skinny==3.18.2 \
+    --hash=sha256:5de5a33218edd2b04ec20e62982bc3dbf42f4ab34b143a2e3626b32be1f17dc9 \
+    --hash=sha256:a5320f7790f6b094629e30acc0b5710da271c4e594336a0c15f859d0acb4c8ef
     # via mlflow
-mlflow-tracing==3.18.1 \
-    --hash=sha256:4a2ddbf0dd5633bde3ccca3d872db4c80b7e1306476d529af1af738fb5ac5ba4 \
-    --hash=sha256:57508ea57bda2bcfdffeb6c4597cd9d1109ecefea6746db6f9210e0fe8a39c5f
+mlflow-tracing==3.18.2 \
+    --hash=sha256:3a2232f393695617eac36ba6b5783d55a0c8874442c37c824b033a7702c05159 \
+    --hash=sha256:c893d8c3475d982961ef96827e722cf273bc27b1356adfc39fd14ec1c0b2e3b6
     # via mlflow
 multidict==7.3.0 \
     --hash=sha256:02a723c11d809340b2fb544db70a127d120c58ea6c075d20640442a0d7ce6481 \
@@ -2124,6 +2124,7 @@ python-dateutil==2.9.0.post0 \
     --hash=sha256:a8b2bc7bffae282281c8140a97d3aa9c14da0b136dfe83f850eea9a5f7470427
     # via
     #   botocore
+    #   graphene
     #   matplotlib
     #   pandas
 python-dotenv==1.2.4 \
