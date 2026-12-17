@@ -1,4 +1,4 @@
-| Les choix que nous avons effectué lors du developpement sont les suivant :
+| Les choix que nous avons effectués lors de la prise en main de ce projet sont les suivants :
 
 # Partie 1 : mise en production et monitoring
 ## 1.1 Industrialisation
@@ -13,3 +13,7 @@
 - Nous avons configurer mlflow pour le suivi des entrainemments du model. Il enregistre à chaque fois les hyperparametres de l'entrainnement et les metriques resultantes.
 - mlflow a été réglé pour stocker les modeles et les donnés de chaque execution dans un stockage s3 (minio en local dans notre cas) dans le but de simuler un environnement proche de la production
 - le fichier d'inférence du modele a été modifié pour cette fois charger le modele avec mlflow plutot que joblib que nous utilisions au depart. De cette manière, pour charger le modele, notre code interroge directement le stockage s3.
+- Par la suite il ne nous est plus utile de suivre les versions du fichier model.joblib dvc pour versionner le model car mlflow gere cela de manière plus efficace et nous fourni en plus les options de comparaison des performances des modèles.
+
+### 1.1.3 Service
+- Pendant l'entrainement, nous n'enregistrons pas le model en local. Nous chargeons les infos affichés par l'API directement depuis mlflow.

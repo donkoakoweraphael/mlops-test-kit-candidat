@@ -42,7 +42,6 @@ def entrainer(config_path: str | Path | None = None) -> dict:
     mlflow.set_experiment(cfg["mlflow"]["experiment_name"])
 
     data_path = PROJECT_ROOT / cfg["paths"]["data_path"]
-    model_path = PROJECT_ROOT / cfg["paths"]["model_path"]
     metrics_path = PROJECT_ROOT / cfg["paths"]["metrics_path"]
 
     df = pd.read_csv(data_path)
@@ -75,8 +74,6 @@ def entrainer(config_path: str | Path | None = None) -> dict:
         mlflow.log_metric("macro_precision", round(report["macro avg"]["precision"], 4))
         mlflow.log_metric("macro_recall", round(report["macro avg"]["recall"], 4))
         mlflow.log_metric("macro_f1", round(report["macro avg"]["f1-score"], 4))
-
-        joblib.dump(pipeline, model_path)
 
         metrics = {
             "accuracy": acc,
