@@ -32,7 +32,7 @@ def mini_pipeline():
     pipeline.fit(df_mini, y_mini)
 
     mock_client = MagicMock()
-    mock_client.search_model_versions.return_value = [SimpleNamespace(version="1", run_id="fake_run_123")]
+    mock_client.search_model_versions.return_value = [SimpleNamespace(version="1", run_id="fake_run_123", source="s3://mlflow-artifacts/1/fake_run_123/artifacts/model")]
     mock_client.get_run.return_value = SimpleNamespace(data=SimpleNamespace(params={"C": "10.0"}, metrics={"accuracy": 0.95}))
 
     with (
