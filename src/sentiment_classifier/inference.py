@@ -9,7 +9,6 @@ import pandas as pd
 
 from sentiment_classifier.config import load_config
 
-
 pipeline = None
 
 

@@ -1,11 +1,11 @@
 from contextlib import asynccontextmanager
-import json
-from fastapi import FastAPI, HTTPException
+
 import mlflow
+from fastapi import FastAPI, HTTPException
 from mlflow.tracking import MlflowClient
 from pydantic import BaseModel, Field
 
-from sentiment_classifier.config import PROJECT_ROOT, load_config
+from sentiment_classifier.config import load_config
 from sentiment_classifier.inference import get_pipeline, predire
 
 
@@ -44,7 +44,7 @@ def health():
     try:
         pipeline = get_pipeline()
         return {"status": "ok", "model_loaded": pipeline is not None}
-    except Exception as e:
+    except (mlflow.MlflowException, OSError, RuntimeError) as e:
         raise HTTPException(status_code=503, detail=f"Modèle indisponible : {e}")
 
 

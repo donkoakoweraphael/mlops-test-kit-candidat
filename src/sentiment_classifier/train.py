@@ -1,15 +1,15 @@
 import json
 from pathlib import Path
-import joblib
+
 import mlflow
 import pandas as pd
+from sklearn.compose import ColumnTransformer
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
-from sklearn.model_selection import train_test_split
 from sklearn.metrics import accuracy_score, classification_report
-from sklearn.compose import ColumnTransformer
-from sklearn.preprocessing import FunctionTransformer
+from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import FunctionTransformer
 
 from sentiment_classifier.config import PROJECT_ROOT, load_config
 from sentiment_classifier.utils import nettoyer, normaliser_score

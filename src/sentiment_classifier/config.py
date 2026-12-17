@@ -1,8 +1,8 @@
 import os
 from pathlib import Path
-from dotenv import load_dotenv
-import yaml
 
+import yaml
+from dotenv import load_dotenv
 
 default_root = Path(__file__).resolve().parents[2]
 PROJECT_ROOT = Path(os.getenv("APP_ROOT", "/app" if Path("/app/configs").exists() else default_root))

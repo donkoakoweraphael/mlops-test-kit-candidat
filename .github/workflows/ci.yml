@@ -1,0 +1,78 @@
+name: CI - Lint, Tests & Docker API
+
+on:
+  push:
+    branches: ["main", "master", "dev", "fix/*", "feat/*"]
+  pull_request:
+    branches: ["main", "master", "dev"]
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Cloner le dépôt sur le serveur Ubuntu
+        uses: actions/checkout@v4
+
+      - name: Installer Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Installer les dépendances et notre package
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.lock
+          pip install -e ".[dev]"
+
+      - name: Vérifier la propreté du code (Lint)
+        run: ruff check src/ tests/
+
+      - name: Lancer les tests unitaires
+        run: pytest -v
+
+      - name: Lancer minio
+        run: |
+          cp .env.example .env
+          docker compose up -d --wait minio
+
+      - name: Créer un modèle de test et le sauvegarder dans MLflow
+        run: |
+          python - << 'EOF'
+          import os, boto3, pandas as pd, mlflow, mlflow.sklearn
+          from sentiment_classifier.config import load_config
+          from sentiment_classifier.train import construire_pipeline
+
+          cfg = load_config()
+          s3 = boto3.client('s3', endpoint_url=os.getenv('MLFLOW_S3_ENDPOINT_URL'), aws_access_key_id=os.getenv('AWS_ACCESS_KEY_ID'), aws_secret_access_key=os.getenv('AWS_SECRET_ACCESS_KEY'))
+          s3.create_bucket(Bucket='mlflow-artifacts')
+
+          cfg['model']['min_df'] = 1
+          df = pd.DataFrame({'texte': ['bon service', 'mauvais accueil'], 'score_csat': [5, 1]})
+          pipe = construire_pipeline(cfg).fit(df, ['positif', 'negatif'])
+
+          mlflow.set_tracking_uri(cfg['mlflow']['tracking_uri'])
+          mlflow.create_experiment(cfg['mlflow']['experiment_name'], artifact_location=cfg["mlflow"]["artifact_location"])
+          mlflow.set_experiment(cfg['mlflow']['experiment_name'])
+          mlflow.sklearn.log_model(
+              pipe, name='model',
+              registered_model_name=cfg['mlflow']['registered_model_name'],
+              skops_trusted_types=['scipy.sparse._csr.csr_matrix', 'sentiment_classifier.utils.nettoyer', 'sentiment_classifier.utils.normaliser_score']
+          )
+          EOF
+          
+      - name: Lancer l'API
+        run: docker compose up -d --build --wait api
+
+      - name: Tester l'API
+        run: |
+          curl -f http://127.0.0.1:8000/health
+          curl -f http://127.0.0.1:8000/model-info
+          curl -f -X POST http://127.0.0.1:8000/predict \
+            -H "Content-Type: application/json" \
+            -d '{"textes": ["Bon service"], "scores_csat": [5]}'
+
+      - name: Supprimer les conteneurs Docker
+        if: always()
+        run: docker compose down -v

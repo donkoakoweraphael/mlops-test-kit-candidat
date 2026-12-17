@@ -19,5 +19,8 @@
 - Pendant l'entrainement, nous n'enregistrons pas le model en local. Nous chargeons les infos affichés par l'API directement depuis mlflow.
 
 ### 1.1.4 Conteneurisation
-- Nous avons utilisé uv pour resoudre les dépendances du projet et fixer un requirements.lock afin de rendre les builds reproductibles pour chaque commit
-- 
+- Nous avons utilisé uv pour resoudre les dépendances du projet et fixer un requirements.lock afin de rendre les builds reproductibles pour chaque commit.
+
+### 1.1.5 Intégration continue
+- Nous avons executé lint avec ruff. Un check à été fait sur les fichiers du dossier src et test pour éliminer les imports inutiles et resoudre un probleme de déclaration des exceptions ;
+- Nous avons ajouté un workflow d'integration continu qui lances les tests et les services pour verifier que tout marche bien.
